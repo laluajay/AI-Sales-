@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sales Simulator</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>AI Sales Simulator <span class="badge">PRO</span></h1>
+            <p>Trigger and monitor AI-driven outbound sales calls in real-time.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="card launcher-card">
+                <h2>New Call</h2>
+                <div class="input-group">
+                    <input type="tel" id="phone_number" placeholder="Enter Phone Number (e.g. +1234567890)" autocomplete="off">
+                    <button id="call_btn" class="btn-primary">
+                        <span class="btn-text">Initiate Call</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+                <div id="status_msg" class="status-msg"></div>
+            </section>
+
+            <section class="card logs-card">
+                <div class="logs-header">
+                    <h2>Live Call Transcript</h2>
+                    <div class="pulse-indicator hidden" id="live_pulse"></div>
+                </div>
+                <div class="logs-container" id="logs_container">
+                    <div class="empty-state">No active calls. Enter a number above to start.</div>
+                </div>
+            </section>
+        </main>
+        
+        <div class="connecting-overlay hidden" id="connecting_overlay">
+            <div class="glass-modal">
+                <div class="radar-animation">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                </div>
+                <h3>Connecting...</h3>
+                <p>Establishing secure connection to AI engine.</p>
+                <button class="btn-secondary" id="close_overlay_btn">View Logs</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
